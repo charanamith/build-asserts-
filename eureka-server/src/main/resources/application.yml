@@ -1,0 +1,39 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    # This name is what other services use to find this server.
+    name: eureka-server
+
+eureka:
+  instance:
+    hostname: localhost
+    # How often (ms) this server tells others about itself
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+  client:
+    # A Eureka SERVER does not register itself and does not fetch a registry.
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  server:
+    # Turn off self-preservation so a stopped service disappears quickly during a demo.
+    enable-self-preservation: false
+    # Clean up dead instances every 5 seconds instead of the default 90 seconds.
+    eviction-interval-timer-in-ms: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, eureka
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.netflix.eureka: WARN
+    com.netflix.discovery: WARN
